@@ -1,0 +1,1770 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Auditoría - Bolivia</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "jspdf": "https://esm.sh/jspdf@2.5.1",
+            "xlsx": "https://esm.sh/xlsx@0.18.5",
+            "chart.js": "https://esm.sh/chart.js@4.4.0",
+            "auto": "https://esm.sh/chart.js@4.4.0/auto"
+        }
+    }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Panel -->
+    <div class="login-panel" id="login-panel">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="logo-rings">
+                        <div class="ring ring-1"></div>
+                        <div class="ring ring-2"></div>
+                        <div class="ring ring-3"></div>
+                    </div>
+                </div>
+                <h1>Sistema de Auditoría</h1>
+                <p class="subtitle">Bolivia - Plataforma Profesional</p>
+                
+                <!-- Default credentials info -->
+                <div class="credentials-info">
+                    <p><strong>Credenciales por defecto:</strong></p>
+                    <p>Usuario: <code>admin</code> | Contraseña: <code>admin123</code></p>
+                    <p>Usuario: <code>auditor</code> | Contraseña: <code>auditor2024</code></p>
+                    <p>Usuario: <code>bolivia</code> | Contraseña: <code>bolivia2024</code></p>
+                </div>
+            </div>
+            
+            <form class="login-form" id="login-form">
+                <div class="form-floating">
+                    <input type="text" id="login-user" class="form-input" placeholder=" " required>
+                    <label for="login-user">Usuario o Email</label>
+                    <div class="input-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+                
+                <div class="form-floating">
+                    <input type="password" id="login-password" class="form-input" placeholder=" " required>
+                    <label for="login-password">Contraseña</label>
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="remember-me">
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-text">Recordar sesión</span>
+                    </label>
+                    <button type="button" class="link-forgot" id="show-credentials">
+                        <i class="fas fa-key"></i> Ver credenciales de prueba
+                    </button>
+                </div>
+                
+                <button type="submit" class="btn-login">
+                    <span class="btn-text">Acceder al Sistema</span>
+                    <div class="btn-loader">
+                        <div class="spinner"></div>
+                    </div>
+                    <i class="fas fa-arrow-right btn-icon"></i>
+                </button>
+            </form>
+            
+            <div class="login-footer">
+                <div class="divider">
+                    <span>¿Nuevo usuario?</span>
+                </div>
+                <button type="button" class="btn-register" id="show-register">
+                    <i class="fas fa-user-plus"></i>
+                    Crear cuenta
+                </button>
+            </div>
+        </div>
+        
+        <div class="login-bg">
+            <div class="bg-shape shape-1"></div>
+            <div class="bg-shape shape-2"></div>
+            <div class="bg-shape shape-3"></div>
+            <div class="bg-particles">
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Credentials Modal -->
+    <div class="modal credentials-modal" id="credentials-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Credenciales de Prueba</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="credentials-list">
+                <div class="credential-item">
+                    <div class="credential-role">Administrador</div>
+                    <div class="credential-info">
+                        <span class="credential-user">admin</span>
+                        <span class="credential-pass">admin123</span>
+                    </div>
+                </div>
+                <div class="credential-item">
+                    <div class="credential-role">Auditor</div>
+                    <div class="credential-info">
+                        <span class="credential-user">auditor</span>
+                        <span class="credential-pass">auditor2024</span>
+                    </div>
+                </div>
+                <div class="credential-item">
+                    <div class="credential-role">Usuario Bolivia</div>
+                    <div class="credential-info">
+                        <span class="credential-user">bolivia</span>
+                        <span class="credential-pass">bolivia2024</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <p class="modal-note">Estas son credenciales de demostración. En producción, utilice credenciales seguras.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Registro de Usuario</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-name">Nombre Completo:</label>
+                    <input type="text" id="register-name" required placeholder="Ingrese su nombre completo">
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-user">Usuario:</label>
+                    <input type="text" id="register-user" required placeholder="Ingrese un nombre de usuario">
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-email">Email:</label>
+                    <input type="email" id="register-email" required placeholder="Ingrese su email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-password">Contraseña:</label>
+                    <input type="password" id="register-password" required placeholder="Ingrese una contraseña">
+                    <small>La contraseña debe tener al menos 6 caracteres</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-password-confirm">Confirmar Contraseña:</label>
+                    <input type="password" id="register-password-confirm" required placeholder="Confirme su contraseña">
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-firm">Firma de Auditoría:</label>
+                    <input type="text" id="register-firm" placeholder="Ingrese el nombre de su firma">
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-registration">Registro Profesional:</label>
+                    <input type="text" id="register-registration" placeholder="Número de registro profesional">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary modal-close">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Registrar Usuario</button>
+                </div>
+            </form>
+            
+            <div class="register-footer">
+                <button type="button" class="link-button" id="show-login">
+                    ¿Ya tiene cuenta? Inicie sesión aquí
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container" id="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-file-invoice"></i> Sistema de Auditoría Bolivia</h1>
+                <!-- Company selector will be inserted here -->
+                <div class="user-info">
+                    <span>Auditor: <strong id="current-user">Usuario</strong></span>
+                    <button class="btn btn-secondary" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Salir
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="sidebar">
+            <div class="nav-item active" data-module="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </div>
+            <div class="nav-item" data-module="audit">
+                <i class="fas fa-clipboard-check"></i>
+                <span>Papeles de Trabajo</span>
+            </div>
+            <div class="nav-item" data-module="cedula-sumaria">
+                <i class="fas fa-table"></i>
+                <span>Cédula Sumaria</span>
+            </div>
+            <div class="nav-item" data-module="cedula-analitica">
+                <i class="fas fa-list-alt"></i>
+                <span>Cédulas Analíticas</span>
+            </div>
+            <div class="nav-item" data-module="assets">
+                <i class="fas fa-building"></i>
+                <span>Activos Fijos</span>
+            </div>
+            <div class="nav-item" data-module="depreciation">
+                <i class="fas fa-calculator"></i>
+                <span>Depreciación</span>
+            </div>
+            <div class="nav-item" data-module="reports">
+                <i class="fas fa-chart-bar"></i>
+                <span>Reportes</span>
+            </div>
+            <div class="nav-item" data-module="normativa">
+                <i class="fas fa-gavel"></i>
+                <span>Normativa</span>
+            </div>
+            <div class="nav-item" data-module="settings">
+                <i class="fas fa-cog"></i>
+                <span>Configuración</span>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Module -->
+            <div class="module active" id="dashboard-module">
+                <div class="module-header">
+                    <h2>Dashboard - Resumen de Auditoría</h2>
+                    <div class="date-selector">
+                        <label>Período:</label>
+                        <select id="period-select">
+                            <option value="2030">2030</option>
+                            <option value="2029">2029</option>
+                            <option value="2028">2028</option>
+                            <option value="2027">2027</option>
+                            <option value="2026">2026</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Papeles de Trabajo</h3>
+                            <p class="stat-number">0</p>
+                            <p class="stat-label">Completados</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Hallazgos</h3>
+                            <p class="stat-number">0</p>
+                            <p class="stat-label">Identificados</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Activos Fijos</h3>
+                            <p class="stat-number">0</p>
+                            <p class="stat-label">Registrados</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Progreso</h3>
+                            <p class="stat-number">0%</p>
+                            <p class="stat-label">Completado</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Actividad Reciente</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Sistema iniciado - Comience creando papeles de trabajo</span>
+                            <time>Ahora</time>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Audit Module -->
+            <div class="module" id="audit-module">
+                <div class="module-header">
+                    <h2>Papeles de Trabajo - Auditoría</h2>
+                    <button class="btn btn-primary" id="new-workpaper-btn">
+                        <i class="fas fa-plus"></i> Nuevo Papel de Trabajo
+                    </button>
+                </div>
+
+                <div class="workpaper-grid">
+                    <!-- Workpapers will be populated by JavaScript -->
+                </div>
+
+                <!-- New Workpaper Modal -->
+                <div class="modal" id="workpaper-modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Nuevo Papel de Trabajo</h3>
+                            <button class="modal-close">&times;</button>
+                        </div>
+                        <form id="workpaper-form">
+                            <div class="form-group">
+                                <label>Área de Auditoría:</label>
+                                <select id="audit-area" required>
+                                    <option value="">Seleccionar área</option>
+                                    <option value="caja-bancos">Caja y Bancos</option>
+                                    <option value="cuentas-cobrar">Cuentas por Cobrar</option>
+                                    <option value="inventarios">Inventarios</option>
+                                    <option value="activos-fijos">Activos Fijos</option>
+                                    <option value="cuentas-pagar">Cuentas por Pagar</option>
+                                    <option value="patrimonio">Patrimonio</option>
+                                    <option value="ingresos">Ingresos</option>
+                                    <option value="gastos">Gastos</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Título:</label>
+                                <input type="text" id="workpaper-title" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Descripción:</label>
+                                <textarea id="workpaper-description" rows="3"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Fecha:</label>
+                                <input type="date" id="workpaper-date" required>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary modal-close">Cancelar</button>
+                                <button type="submit" class="btn btn-primary">Crear Papel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cedula Sumaria Module -->
+            <div class="module" id="cedula-sumaria-module">
+                <div class="module-header">
+                    <h2>Cédula Sumaria - Auditoría</h2>
+                    <div class="module-actions">
+                        <button class="btn btn-primary" id="new-cedula-btn">
+                            <i class="fas fa-plus"></i> Nueva Cédula Sumaria
+                        </button>
+                        <button class="btn btn-secondary" id="generate-cedula-report-btn">
+                            <i class="fas fa-file-export"></i> Generar Reporte
+                        </button>
+                    </div>
+                </div>
+
+                <div class="cedula-filters">
+                    <div class="filter-group">
+                        <label>Área/Rubro:</label>
+                        <select id="cedula-area-filter">
+                            <option value="">Todas las áreas</option>
+                            <option value="efectivo-equivalentes">Efectivo y Equivalentes</option>
+                            <option value="cuentas-cobrar">Cuentas por Cobrar</option>
+                            <option value="inventarios">Inventarios</option>
+                            <option value="activos-fijos">Activos Fijos</option>
+                            <option value="cuentas-pagar">Cuentas por Pagar</option>
+                            <option value="patrimonio">Patrimonio</option>
+                            <option value="ingresos">Ingresos</option>
+                            <option value="gastos">Gastos</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Período:</label>
+                        <select id="cedula-period-filter">
+                            <option value="">Todos los períodos</option>
+                            <option value="2030">2030</option>
+                            <option value="2029">2029</option>
+                            <option value="2028">2028</option>
+                            <option value="2027">2027</option>
+                            <option value="2026">2026</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Buscar:</label>
+                        <input type="text" id="cedula-search" placeholder="Buscar por título o descripción">
+                    </div>
+                </div>
+
+                <div class="cedula-table-container">
+                    <table class="cedula-table">
+                        <thead>
+                            <tr>
+                                <th>Título/Descripción</th>
+                                <th>Área/Rubro</th>
+                                <th>Período</th>
+                                <th>Saldo Final</th>
+                                <th>Fecha Preparación</th>
+                                <th>Preparador</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cedula-table-body">
+                            <!-- Cedulas will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- New Cedula Modal -->
+                <div class="modal" id="cedula-modal">
+                    <div class="modal-content large">
+                        <div class="modal-header">
+                            <h3>Nueva Cédula Sumaria</h3>
+                            <button class="modal-close">&times;</button>
+                        </div>
+                        <form id="cedula-form">
+                            <div class="cedula-form-sections">
+                                <!-- Section 1: Basic Information -->
+                                <div class="form-section">
+                                    <h4>Información Básica</h4>
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label>Título/Descripción:</label>
+                                            <input type="text" id="cedula-title" required placeholder="Ej: Cédula Sumaria de Efectivo y Equivalentes">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Área/Rubro:</label>
+                                            <select id="cedula-area" required>
+                                                <option value="">Seleccionar área</option>
+                                                <option value="efectivo-equivalentes">Efectivo y Equivalentes</option>
+                                                <option value="cuentas-cobrar">Cuentas por Cobrar</option>
+                                                <option value="inventarios">Inventarios</option>
+                                                <option value="activos-fijos">Activos Fijos</option>
+                                                <option value="cuentas-pagar">Cuentas por Pagar</option>
+                                                <option value="patrimonio">Patrimonio</option>
+                                                <option value="ingresos">Ingresos</option>
+                                                <option value="gastos">Gastos</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Período Auditado:</label>
+                                            <input type="text" id="cedula-period" required placeholder="Ej: Ejercicio terminado al 31 de diciembre de 2024">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Fecha de Preparación:</label>
+                                            <input type="date" id="cedula-preparation-date" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Section 2: Balances -->
+                                <div class="form-section">
+                                    <h4>Saldos y Movimientos</h4>
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label>Saldo Inicial (Bs):</label>
+                                            <input type="number" id="cedula-initial-balance" step="0.01" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Saldo Final (Bs):</label>
+                                            <input type="number" id="cedula-final-balance" step="0.01" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Total Cargos (Bs):</label>
+                                            <input type="number" id="cedula-total-debits" step="0.01">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Total Abonos (Bs):</label>
+                                            <input type="number" id="cedula-total-credits" step="0.01">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Section 3: Adjustments -->
+                                <div class="form-section">
+                                    <h4>Ajustes de Auditoría</h4>
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label>Ajustes de Debe (Bs):</label>
+                                            <input type="number" id="cedula-debit-adjustments" step="0.01" value="0">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Ajustes de Haber (Bs):</label>
+                                            <input type="number" id="cedula-credit-adjustments" step="0.01" value="0">
+                                        </div>
+                                        <div class="form-group span-2">
+                                            <label>Descripción de Ajustes:</label>
+                                            <textarea id="cedula-adjustments-description" rows="3" placeholder="Detalle de los ajustes realizados durante la auditoría"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Section 4: Conclusions and References -->
+                                <div class="form-section">
+                                    <h4>Conclusiones y Referencias</h4>
+                                    <div class="form-group">
+                                        <label>Conclusiones:</label>
+                                        <textarea id="cedula-conclusions" rows="4" required placeholder="Resume las principales conclusiones o hallazgos de la auditoría en relación con este rubro"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Referencias a Cédulas Analíticas:</label>
+                                        <textarea id="cedula-references" rows="3" placeholder="Indica a qué cédulas analíticas se remite para obtener más detalles (Ej: Ver cédulas A-1, A-2, B-1)"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Observaciones Adicionales:</label>
+                                        <textarea id="cedula-observations" rows="3" placeholder="Observaciones adicionales o notas importantes"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary modal-close">Cancelar</button>
+                                <button type="submit" class="btn btn-primary">Guardar Cédula Sumaria</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Cedula Detail Modal -->
+                <div class="modal" id="cedula-detail-modal">
+                    <div class="modal-content large">
+                        <div class="modal-header">
+                            <h3>Detalle de Cédula Sumaria</h3>
+                            <button class="modal-close">&times;</button>
+                        </div>
+                        <div class="cedula-detail-content" id="cedula-detail-content">
+                            <!-- Content will be populated by JavaScript -->
+                        </div>
+                        <div class="modal-actions">
+                            <button class="btn btn-primary" id="export-cedula-pdf">
+                                <i class="fas fa-file-pdf"></i> Exportar PDF
+                            </button>
+                            <button class="btn btn-secondary" id="export-cedula-excel">
+                                <i class="fas fa-file-excel"></i> Exportar Excel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cedulas Analiticas Module -->
+            <div class="module" id="cedula-analitica-module">
+                <div class="module-header">
+                    <h2>Cédulas Analíticas - Auditoría</h2>
+                    <div class="module-actions">
+                        <button class="btn btn-primary" id="new-analitica-btn">
+                            <i class="fas fa-plus"></i> Nueva Cédula Analítica
+                        </button>
+                        <button class="btn btn-secondary" id="generate-analitica-report-btn">
+                            <i class="fas fa-file-export"></i> Generar Reporte
+                        </button>
+                    </div>
+                </div>
+
+                <div class="analitica-filters">
+                    <div class="filter-group">
+                        <label>Área/Rubro:</label>
+                        <select id="analitica-area-filter">
+                            <option value="">Todas las áreas</option>
+                            <option value="efectivo-equivalentes">Efectivo y Equivalentes</option>
+                            <option value="cuentas-cobrar">Cuentas por Cobrar</option>
+                            <option value="inventarios">Inventarios</option>
+                            <option value="activos-fijos">Activos Fijos</option>
+                            <option value="cuentas-pagar">Cuentas por Pagar</option>
+                            <option value="patrimonio">Patrimonio</option>
+                            <option value="ingresos">Ingresos</option>
+                            <option value="gastos">Gastos</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Cédula Sumaria:</label>
+                        <select id="analitica-cedula-filter">
+                            <option value="">Todas las cédulas</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Período:</label>
+                        <select id="analitica-period-filter">
+                            <option value="">Todos los períodos</option>
+                            <option value="2030">2030</option>
+                            <option value="2029">2029</option>
+                            <option value="2028">2028</option>
+                            <option value="2027">2027</option>
+                            <option value="2026">2026</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Buscar:</label>
+                        <input type="text" id="analitica-search" placeholder="Buscar por título o descripción">
+                    </div>
+                </div>
+
+                <div class="analitica-table-container">
+                    <table class="analitica-table">
+                        <thead>
+                            <tr>
+                                <th>Título/Descripción</th>
+                                <th>Área/Rubro</th>
+                                <th>Cédula Sumaria</th>
+                                <th>Período</th>
+                                <th>Transacciones</th>
+                                <th>Fecha Preparación</th>
+                                <th>Preparador</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="analitica-table-body">
+                            <!-- Analitical worksheets will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- New Analitica Modal -->
+                <div class="modal" id="analitica-modal">
+                    <div class="modal-content large">
+                        <div class="modal-header">
+                            <h3>Nueva Cédula Analítica</h3>
+                            <button class="modal-close">&times;</button>
+                        </div>
+                        <form id="analitica-form">
+                            <div class="analitica-form-sections">
+                                <!-- Section 1: Basic Information -->
+                                <div class="form-section">
+                                    <h4>Información Básica</h4>
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label>Título/Descripción:</label>
+                                            <input type="text" id="analitica-title" required placeholder="Ej: Análisis Detallado de Cuentas por Cobrar - Cliente ABC">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Área/Rubro:</label>
+                                            <select id="analitica-area" required>
+                                                <option value="">Seleccionar área</option>
+                                                <option value="efectivo-equivalentes">Efectivo y Equivalentes</option>
+                                                <option value="cuentas-cobrar">Cuentas por Cobrar</option>
+                                                <option value="inventarios">Inventarios</option>
+                                                <option value="activos-fijos">Activos Fijos</option>
+                                                <option value="cuentas-pagar">Cuentas por Pagar</option>
+                                                <option value="patrimonio">Patrimonio</option>
+                                                <option value="ingresos">Ingresos</option>
+                                                <option value="gastos">Gastos</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Cédula Sumaria de Referencia:</label>
+                                            <select id="analitica-cedula-sumaria">
+                                                <option value="">Seleccionar cédula sumaria</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Período Auditado:</label>
+                                            <input type="text" id="analitica-period" required placeholder="Ej: Ejercicio terminado al 31 de diciembre de 2024">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Fecha de Preparación:</label>
+                                            <input type="date" id="analitica-preparation-date" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Código de Referencia:</label>
+                                            <input type="text" id="analitica-reference-code" placeholder="Ej: A-1.1, B-2.3">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Section 2: Transaction Details -->
+                                <div class="form-section">
+                                    <h4>Detalle de Transacciones</h4>
+                                    <div class="transactions-container">
+                                        <div class="transactions-header">
+                                            <button type="button" class="btn btn-secondary" id="add-transaction-btn">
+                                                <i class="fas fa-plus"></i> Agregar Transacción
+                                            </button>
+                                        </div>
+                                        <div class="transactions-table-container">
+                                            <table class="transactions-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Fecha</th>
+                                                        <th>Descripción</th>
+                                                        <th>Referencia/Doc</th>
+                                                        <th>Debe (Bs)</th>
+                                                        <th>Haber (Bs)</th>
+                                                        <th>Saldo (Bs)</th>
+                                                        <th>Acciones</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="transactions-table-body">
+                                                    <!-- Transactions will be added here -->
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Section 3: Analysis and Procedures -->
+                                <div class="form-section">
+                                    <h4>Análisis y Procedimientos</h4>
+                                    <div class="form-grid">
+                                        <div class="form-group span-2">
+                                            <label>Procedimientos Aplicados:</label>
+                                            <textarea id="analitica-procedures" rows="4" required placeholder="Detalle los procedimientos de auditoría aplicados"></textarea>
+                                        </div>
+                                        <div class="form-group span-2">
+                                            <label>Fuentes de Información:</label>
+                                            <textarea id="analitica-sources" rows="3" placeholder="Indique las fuentes de información utilizadas (libros, registros, documentos, etc.)"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Section 4: Results and Conclusions -->
+                                <div class="form-section">
+                                    <h4>Resultados y Conclusiones</h4>
+                                    <div class="form-group">
+                                        <label>Hallazgos Identificados:</label>
+                                        <textarea id="analitica-findings" rows="4" placeholder="Describa los hallazgos identificados durante el análisis detallado"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Conclusiones del Análisis:</label>
+                                        <textarea id="analitica-conclusions" rows="4" required placeholder="Resume las conclusiones del análisis detallado"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Recomendaciones:</label>
+                                        <textarea id="analitica-recommendations" rows="3" placeholder="Proporcione recomendaciones basadas en el análisis"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Seguimiento Requerido:</label>
+                                        <textarea id="analitica-follow-up" rows="2" placeholder="Indique si se requiere seguimiento adicional"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary modal-close">Cancelar</button>
+                                <button type="submit" class="btn btn-primary">Guardar Cédula Analítica</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Analitica Detail Modal -->
+                <div class="modal" id="analitica-detail-modal">
+                    <div class="modal-content large">
+                        <div class="modal-header">
+                            <h3>Detalle de Cédula Analítica</h3>
+                            <button class="modal-close">&times;</button>
+                        </div>
+                        <div class="analitica-detail-content" id="analitica-detail-content">
+                            <!-- Content will be populated by JavaScript -->
+                        </div>
+                        <div class="modal-actions">
+                            <button class="btn btn-primary" id="export-analitica-pdf">
+                                <i class="fas fa-file-pdf"></i> Exportar PDF
+                            </button>
+                            <button class="btn btn-secondary" id="export-analitica-excel">
+                                <i class="fas fa-file-excel"></i> Exportar Excel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assets Module -->
+            <div class="module" id="assets-module">
+                <div class="module-header">
+                    <h2>Levantamiento de Activos Fijos</h2>
+                    <div class="module-actions">
+                        <button class="btn btn-primary" id="new-asset-btn">
+                            <i class="fas fa-plus"></i> Nuevo Activo
+                        </button>
+                        <button class="btn btn-secondary" id="scan-qr-btn">
+                            <i class="fas fa-qrcode"></i> Escanear QR
+                        </button>
+                    </div>
+                </div>
+
+                <div class="assets-filters">
+                    <div class="filter-group">
+                        <label>Categoría:</label>
+                        <select id="asset-category-filter">
+                            <option value="">Todas las categorías</option>
+                            <option value="equipos-computo">Equipos de Cómputo</option>
+                            <option value="muebles">Muebles y Enseres</option>
+                            <option value="vehiculos">Vehículos</option>
+                            <option value="maquinaria">Maquinaria y Equipo</option>
+                            <option value="construcciones">Construcciones</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Estado:</label>
+                        <select id="asset-status-filter">
+                            <option value="">Todos los estados</option>
+                            <option value="activo">Activo</option>
+                            <option value="depreciado">Depreciado</option>
+                            <option value="baja">Dado de Baja</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Buscar:</label>
+                        <input type="text" id="asset-search" placeholder="Buscar por código o descripción">
+                    </div>
+                </div>
+
+                <div class="assets-table-container">
+                    <table class="assets-table">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Descripción</th>
+                                <th>Categoría</th>
+                                <th>Valor</th>
+                                <th>Fecha Adquisición</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assets-table-body">
+                            <!-- Assets will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- New Asset Modal -->
+                <div class="modal" id="asset-modal">
+                    <div class="modal-content large">
+                        <div class="modal-header">
+                            <h3>Registro de Activo Fijo</h3>
+                            <button class="modal-close">&times;</button>
+                        </div>
+                        <form id="asset-form">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Código:</label>
+                                    <input type="text" id="asset-code" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Descripción:</label>
+                                    <input type="text" id="asset-description" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Categoría:</label>
+                                    <select id="asset-category" required>
+                                        <option value="">Seleccionar categoría</option>
+                                        <option value="equipos-computo">Equipos de Cómputo</option>
+                                        <option value="muebles">Muebles y Enseres</option>
+                                        <option value="vehiculos">Vehículos</option>
+                                        <option value="maquinaria">Maquinaria y Equipo</option>
+                                        <option value="construcciones">Construcciones</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Valor de Adquisición (Bs):</label>
+                                    <input type="number" id="asset-value" step="0.01" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Fecha de Adquisición:</label>
+                                    <input type="date" id="asset-date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Proveedor:</label>
+                                    <input type="text" id="asset-supplier">
+                                </div>
+                                <div class="form-group">
+                                    <label>Ubicación:</label>
+                                    <input type="text" id="asset-location">
+                                </div>
+                                <div class="form-group">
+                                    <label>Estado:</label>
+                                    <select id="asset-status" required>
+                                        <option value="activo">Activo</option>
+                                        <option value="depreciado">Depreciado</option>
+                                        <option value="baja">Dado de Baja</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Observaciones:</label>
+                                <textarea id="asset-notes" rows="3"></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary modal-close">Cancelar</button>
+                                <button type="submit" class="btn btn-primary">Registrar Activo</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Depreciation Module -->
+            <div class="module" id="depreciation-module">
+                <div class="module-header">
+                    <h2>Cálculo de Depreciación</h2>
+                    <div class="module-actions">
+                        <button class="btn btn-primary" id="calculate-all-depreciation-btn">
+                            <i class="fas fa-calculator"></i> Calcular Toda la Depreciación
+                        </button>
+                        <button class="btn btn-secondary" id="depreciation-report-btn">
+                            <i class="fas fa-file-alt"></i> Generar Reporte
+                        </button>
+                    </div>
+                </div>
+
+                <div class="depreciation-tabs">
+                    <div class="tab-buttons">
+                        <button class="tab-button active" data-tab="individual">Cálculo Individual</button>
+                        <button class="tab-button" data-tab="batch">Cálculo Masivo</button>
+                        <button class="tab-button" data-tab="schedule">Cronograma</button>
+                    </div>
+
+                    <!-- Individual Calculation Tab -->
+                    <div class="tab-content active" id="individual-tab">
+                        <div class="depreciation-form-section">
+                            <h3>Seleccionar Activo</h3>
+                            <div class="form-group">
+                                <label>Activo:</label>
+                                <select id="asset-select" required>
+                                    <option value="">Seleccionar activo</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Fecha de Cálculo:</label>
+                                <input type="date" id="calculation-date" required>
+                            </div>
+                            <button class="btn btn-primary" id="calculate-individual-btn">
+                                <i class="fas fa-calculator"></i> Calcular Depreciación
+                            </button>
+                        </div>
+
+                        <div class="depreciation-result" id="individual-result" style="display: none;">
+                            <h3>Resultado del Cálculo</h3>
+                            <div class="result-grid">
+                                <div class="result-item">
+                                    <label>Valor de Adquisición:</label>
+                                    <span id="result-acquisition-value">Bs 0.00</span>
+                                </div>
+                                <div class="result-item">
+                                    <label>Valor Residual:</label>
+                                    <span id="result-residual-value">Bs 0.00</span>
+                                </div>
+                                <div class="result-item">
+                                    <label>Vida Útil:</label>
+                                    <span id="result-useful-life">0 años</span>
+                                </div>
+                                <div class="result-item">
+                                    <label>Tiempo Transcurrido:</label>
+                                    <span id="result-elapsed-time">0 meses</span>
+                                </div>
+                                <div class="result-item">
+                                    <label>Depreciación Acumulada:</label>
+                                    <span id="result-accumulated-depreciation">Bs 0.00</span>
+                                </div>
+                                <div class="result-item highlight">
+                                    <label>Valor en Libros:</label>
+                                    <span id="result-book-value">Bs 0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Batch Calculation Tab -->
+                    <div class="tab-content" id="batch-tab">
+                        <div class="batch-filters">
+                            <h3>Filtros para Cálculo Masivo</h3>
+                            <div class="filter-row">
+                                <div class="form-group">
+                                    <label>Categoría:</label>
+                                    <select id="batch-category-filter">
+                                        <option value="">Todas las categorías</option>
+                                        <option value="equipos-computo">Equipos de Cómputo</option>
+                                        <option value="muebles">Muebles y Enseres</option>
+                                        <option value="vehiculos">Vehículos</option>
+                                        <option value="maquinaria">Maquinaria y Equipo</option>
+                                        <option value="construcciones">Construcciones</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Ubicación:</label>
+                                    <select id="batch-location-filter">
+                                        <option value="">Todas las ubicaciones</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Fecha de Cálculo:</label>
+                                    <input type="date" id="batch-calculation-date" required>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" id="calculate-batch-btn">
+                                <i class="fas fa-calculator"></i> Calcular Depreciación Masiva
+                            </button>
+                        </div>
+
+                        <div class="batch-results" id="batch-results" style="display: none;">
+                            <h3>Resultados del Cálculo Masivo</h3>
+                            <div class="summary-cards">
+                                <div class="summary-card">
+                                    <h4>Total Activos</h4>
+                                    <span id="batch-total-assets">0</span>
+                                </div>
+                                <div class="summary-card">
+                                    <h4>Valor Total</h4>
+                                    <span id="batch-total-value">Bs 0.00</span>
+                                </div>
+                                <div class="summary-card">
+                                    <h4>Depreciación Total</h4>
+                                    <span id="batch-total-depreciation">Bs 0.00</span>
+                                </div>
+                                <div class="summary-card">
+                                    <h4>Valor en Libros</h4>
+                                    <span id="batch-book-value">Bs 0.00</span>
+                                </div>
+                            </div>
+                            <div class="batch-table-container">
+                                <table class="batch-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Código</th>
+                                            <th>Descripción</th>
+                                            <th>Valor Adquisición</th>
+                                            <th>Depreciación Acumulada</th>
+                                            <th>Valor en Libros</th>
+                                            <th>% Depreciado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="batch-table-body">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Schedule Tab -->
+                    <div class="tab-content" id="schedule-tab">
+                        <div class="schedule-form">
+                            <h3>Cronograma de Depreciación</h3>
+                            <div class="form-group">
+                                <label>Activo:</label>
+                                <select id="schedule-asset-select" required>
+                                    <option value="">Seleccionar activo</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Años a Proyectar:</label>
+                                <input type="number" id="schedule-years" min="1" max="50" value="5">
+                            </div>
+                            <button class="btn btn-primary" id="generate-schedule-btn">
+                                <i class="fas fa-calendar-alt"></i> Generar Cronograma
+                            </button>
+                        </div>
+
+                        <div class="schedule-result" id="schedule-result" style="display: none;">
+                            <h3>Cronograma de Depreciación</h3>
+                            <div class="schedule-table-container">
+                                <table class="schedule-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Año</th>
+                                            <th>Valor Inicial</th>
+                                            <th>Depreciación Anual</th>
+                                            <th>Depreciación Acumulada</th>
+                                            <th>Valor Final</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="schedule-table-body">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Module -->
+            <div class="module" id="reports-module">
+                <div class="module-header">
+                    <h2>Generación de Reportes</h2>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <h3>Reporte de Auditoría</h3>
+                        <p>Generar informe completo de auditoría con hallazgos y recomendaciones</p>
+                        <div class="report-actions">
+                            <button class="btn btn-primary" id="generate-audit-report-pdf">
+                                <i class="fas fa-file-pdf"></i> PDF
+                            </button>
+                            <button class="btn btn-secondary" id="generate-audit-report-excel">
+                                <i class="fas fa-file-excel"></i> Excel
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="report-card">
+                        <h3>Inventario de Activos Fijos</h3>
+                        <p>Listado completo de activos fijos con valoración y depreciación</p>
+                        <div class="report-actions">
+                            <button class="btn btn-primary" id="generate-assets-report-pdf">
+                                <i class="fas fa-file-pdf"></i> PDF
+                            </button>
+                            <button class="btn btn-secondary" id="generate-assets-report-excel">
+                                <i class="fas fa-file-excel"></i> Excel
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="report-card">
+                        <h3>Papeles de Trabajo</h3>
+                        <p>Compilación de todos los papeles de trabajo realizados</p>
+                        <div class="report-actions">
+                            <button class="btn btn-primary" id="generate-workpapers-report-pdf">
+                                <i class="fas fa-file-pdf"></i> PDF
+                            </button>
+                            <button class="btn btn-secondary" id="generate-workpapers-report-excel">
+                                <i class="fas fa-file-excel"></i> Excel
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="report-card">
+                        <h3>Hallazgos de Auditoría</h3>
+                        <p>Resumen de hallazgos identificados con nivel de riesgo</p>
+                        <div class="report-actions">
+                            <button class="btn btn-primary" id="generate-findings-report-pdf">
+                                <i class="fas fa-file-pdf"></i> PDF
+                            </button>
+                            <button class="btn btn-secondary" id="generate-findings-report-excel">
+                                <i class="fas fa-file-excel"></i> Excel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Normativa Module -->
+            <div class="module" id="normativa-module">
+                <div class="module-header">
+                    <h2>Normativa de Auditoría - Bolivia</h2>
+                    <div class="module-actions">
+                        <input type="text" id="normativa-search" placeholder="Buscar en normativa..." class="form-input" style="width: 300px;">
+                        <button class="btn btn-secondary" id="print-normativa-btn">
+                            <i class="fas fa-print"></i> Imprimir
+                        </button>
+                    </div>
+                </div>
+
+                <div class="normativa-tabs">
+                    <div class="tab-buttons">
+                        <button class="tab-button active" data-tab="nias">NIAs</button>
+                        <button class="tab-button" data-tab="bolivian">Normativa Boliviana</button>
+                        <button class="tab-button" data-tab="colegio">Colegio de Auditores</button>
+                        <button class="tab-button" data-tab="tributaria">Tributaria</button>
+                        <button class="tab-button" data-tab="laboral">Laboral</button>
+                    </div>
+
+                    <!-- NIAs Tab -->
+                    <div class="tab-content active" id="nias-tab">
+                        <div class="normativa-section">
+                            <h3>Normas Internacionales de Auditoría (NIAs)</h3>
+                            <div class="normativa-grid">
+                                <div class="normativa-card">
+                                    <h4>NIA 200 - Objetivos Globales del Auditor Independiente</h4>
+                                    <p>Establece los objetivos globales del auditor independiente y explica la naturaleza y el alcance de una auditoría.</p>
+                                    <div class="normativa-content">
+                                        <h5>Objetivos Principales:</h5>
+                                        <ul>
+                                            <li>Obtener seguridad razonable sobre si los estados financieros están libres de incorrecciones materiales</li>
+                                            <li>Emitir un informe sobre los estados financieros</li>
+                                            <li>Cumplir con los requerimientos éticos relevantes</li>
+                                        </ul>
+                                        <h5>Escepticismo Profesional:</h5>
+                                        <p>El auditor debe mantener escepticismo profesional reconociendo que pueden existir circunstancias que causen incorrecciones materiales.</p>
+                                    </div>
+                                </div>
+
+                                <div class="normativa-card">
+                                    <h4>NIA 315 - Identificación y Valoración de Riesgos</h4>
+                                    <p>Trata sobre la responsabilidad del auditor de identificar y valorar los riesgos de incorrección material.</p>
+                                    <div class="normativa-content">
+                                        <h5>Procedimientos de Valoración de Riesgos:</h5>
+                                        <ul>
+                                            <li>Indagaciones con la dirección</li>
+                                            <li>Procedimientos analíticos</li>
+                                            <li>Observación e inspección</li>
+                                        </ul>
+                                        <h5>Comprensión de la Entidad:</h5>
+                                        <ul>
+                                            <li>Factores de la industria, regulatorios y externos</li>
+                                            <li>Naturaleza de la entidad</li>
+                                            <li>Control interno</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="normativa-card">
+                                    <h4>NIA 330 - Respuestas del Auditor a Riesgos Valorados</h4>
+                                    <p>Establece normas sobre la responsabilidad del auditor de diseñar e implementar respuestas a los riesgos.</p>
+                                    <div class="normativa-content">
+                                        <h5>Respuestas Globales:</h5>
+                                        <ul>
+                                            <li>Asignar personal más experimentado</li>
+                                            <li>Mayor supervisión</li>
+                                            <li>Incorporar elementos de impredecibilidad</li>
+                                        </ul>
+                                        <h5>Procedimientos Adicionales de Auditoría:</h5>
+                                        <ul>
+                                            <li>Pruebas de controles</li>
+                                            <li>Procedimientos sustantivos</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="normativa-card">
+                                    <h4>NIA 500 - Evidencia de Auditoría</h4>
+                                    <p>Trata sobre la responsabilidad del auditor de diseñar y aplicar procedimientos para obtener evidencia suficiente y adecuada.</p>
+                                    <div class="normativa-content">
+                                        <h5>Características de la Evidencia:</h5>
+                                        <ul>
+                                            <li>Relevancia: Relación lógica con las aseveraciones</li>
+                                            <li>Confiabilidad: Depende de la fuente y naturaleza</li>
+                                        </ul>
+                                        <h5>Procedimientos para Obtener Evidencia:</h5>
+                                        <ul>
+                                            <li>Inspección</li>
+                                            <li>Observación</li>
+                                            <li>Confirmación externa</li>
+                                            <li>Recálculo</li>
+                                            <li>Re-ejecución</li>
+                                            <li>Procedimientos analíticos</li>
+                                            <li>Indagación</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="normativa-card">
+                                    <h4>NIA 700 - Formación de la Opinión</h4>
+                                    <p>Establece normas sobre la formación de una opinión sobre los estados financieros.</p>
+                                    <div class="normativa-content">
+                                        <h5>Formación de la Opinión:</h5>
+                                        <ul>
+                                            <li>Evaluar si se ha obtenido seguridad razonable</li>
+                                            <li>Evaluar las conclusiones extraídas de la evidencia</li>
+                                            <li>Evaluar si los estados financieros están preparados de acuerdo al marco aplicable</li>
+                                        </ul>
+                                        <h5>Tipos de Opinión:</h5>
+                                        <ul>
+                                            <li>Opinión no modificada (limpia)</li>
+                                            <li>Opinión modificada (con salvedades, adversa, denegación de opinión)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bolivian Standards Tab -->
+                    <div class="tab-content" id="bolivian-tab">
+                        <div class="normativa-section">
+                            <h3>Normativa Boliviana de Auditoría</h3>
+                            <div class="normativa-grid">
+                                <div class="normativa-card">
+                                    <h4>Ley 1178 - Sistema de Administración y Control Gubernamentales</h4>
+                                    <p>Ley SAFCO que regula los sistemas de administración y control de recursos del Estado.</p>
+                                    <div class="normativa-content">
+                                        <h5>Objetivos Principales:</h5>
+                                        <ul>
+                                            <li>Programar, organizar, ejecutar y controlar la captación y el uso eficaz y eficiente de los recursos públicos</li>
+                                            <li>Lograr que todo servidor público asuma plena responsabilidad por sus actos</li>
+                                            <li>Desarrollar la capacidad administrativa del sector público</li>
+                                        </ul>
+                                        <h5>Sistemas de Control:</h5>
+                                        <ul>
+                                            <li>Control interno</li>
+                                            <li>Control externo posterior</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="normativa-card">
+                                    <h4>Código de Comercio Boliviano</h4>
+                                    <p>Regula las actividades comerciales y establece obligaciones contables para comerciantes.</p>
+                                    <div class="normativa-content">
+                                        <h5>Obligaciones Contables (Art. 36-50):</h5>
+                                        <ul>
+                                            <li>Llevar contabilidad en idioma castellano y moneda nacional</li>
+                                            <li>Conservar correspondencia y documentos</li>
+                                            <li>Elaborar estados financieros anuales</li>
+                                        </ul>
+                                        <h5>Auditoría Externa (Art. 87-92):</h5>
+                                        <ul>
+                                            <li>Sociedades anónimas deben tener auditoría externa</li>
+                                            <li>Requisitos del auditor externo</li>
+                                            <li>Responsabilidades del auditor</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="normativa-card">
+                                    <h4>Ley de Servicios Financieros (N° 393)</h4>
+                                    <p>Regula las actividades de intermediación financiera y servicios auxiliares financieros.</p>
+                                    <div class="normativa-content">
+                                        <h5>Auditoría Externa (Art. 185-188):</h5>
+                                        <ul>
+                                            <li>Obligatoriedad de auditoría externa anual</li>
+                                            <li>Calificación y registro de auditores</li>
+                                            <li>Rotación de firmas auditoras cada 5 años</li>
+                                        </ul>
+                                        <h5>Responsabilidades del Auditor:</h5>
+                                        <ul>
+                                            <li>Evaluar el sistema de control interno</li>
+                                            <li>Verificar cumplimiento normativo</li>
+                                            <li>Informar irregularidades a ASFI</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="normativa-card">
+                                    <h4>Normas de Auditoría Interna Gubernamental</h4>
+                                    <p>Normas emitidas por la Contraloría General del Estado para auditoría interna en entidades públicas.</p>
+                                    <div class="normativa-content">
+                                        <h5>Tipos de Auditoría:</h5>
+                                        <ul>
+                                            <li>Auditoría financiera</li>
+                                            <li>Auditoría operacional</li>
+                                            <li>Auditoría de sistemas</li>
+                                            <li>Auditoría ambiental</li>
+                                            <li>Auditoría especial</li>
+                                        </ul>
+                                        <h5>Fases de la Auditoría:</h5>
+                                        <ul>
+                                            <li>Planificación</li>
+                                            <li>Ejecución</li>
+                                            <li>Comunicación de resultados</li>
+                                            <li>Seguimiento</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Professional Standards Tab -->
+                    <div class="tab-content" id="colegio-tab">
+                        <div class="normativa-section">
+                            <h3>Colegio de Auditores de Bolivia</h3>
+                            <div class="normativa-grid">
+                                <div class="normativa-card">
+                                    <h4>Código de Ética Profesional</h4>
+                                    <p>Principios éticos fundamentales que deben observar todos los auditores en Bolivia.</p>
+                                    <div class="normativa-content">
+                                        <h5>Principios Fundamentales:</h5>
+                                        <ul>
+                                            <li>Integridad: Honestidad y sinceridad en las relaciones profesionales</li>
+                                            <li>Objetividad: No permitir que prejuicios, conflictos de interés o influencia de terceros comprometan el juicio</li>
+                                            <li>Competencia y diligencia profesional: Mantener conocimientos y habilidades profesionales</li>
+                                            <li>Confidencialidad: Respetar la confidencialidad de la información</li>
+                                            <li>Comportamiento profesional: Cumplir con las leyes y reglamentaciones aplicables</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="normativa-card">
+                                    <h4>Normas de Independencia</h4>
+                                    <p>Requisitos de independencia que deben cumplir los auditores externos.</p>
+                                    <div class="normativa-content">
+                                        <h5>Amenazas a la Independencia:</h5>
+                                        <ul>
+                                            <li>Amenaza de interés propio</li>
+                                            <li>Amenaza de autorrevisor</li>
+                                            <li>Amenaza de abogacía</li>
+                                            <li>Amenaza de familiaridad</li>
+                                            <li>Amenaza de intimidación</li>
+                                        </ul>
+                                        <h5>Salvaguardas:</h5>
+                                        <ul>
+                                            <li>Separación de equipos de auditoría y otros servicios</li>
+                                            <li>Rotación del socio responsable</li>
+                                            <li>Revisión por un profesional calificado</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="normativa-card">
+                                    <h4>Normas de Control de Calidad</h4>
+                                    <p>Sistema de control de calidad para firmas que realizan auditorías y revisiones de estados financieros.</p>
+                                    <div class="normativa-content">
+                                        <h5>Elementos del Sistema:</h5>
+                                        <ul>
+                                            <li>Responsabilidades de liderazgo por la calidad</li>
+                                            <li>Requerimientos éticos relevantes</li>
+                                            <li>Aceptación y continuidad de relaciones con clientes</li>
+                                            <li>Recursos humanos</li>
+                                            <li>Realización del encargo</li>
+                                            <li>Seguimiento</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="normativa-card">
+                                    <h4>Educación Profesional Continua</h4>
+                                    <p>Requisitos de formación continua para mantener la competencia profesional.</p>
+                                    <div class="normativa-content">
+                                        <h5>Requisitos Mínimos:</h5>
+                                        <ul>
+                                            <li>40 horas de educación continua por año</li>
+                                            <li>120 horas en período de 3 años</li>
+                                            <li>Mínimo 20 horas en temas de auditoría y contabilidad</li>
+                                        </ul>
+                                        <h5>Actividades Válidas:</h5>
+                                        <ul>
+                                            <li>Cursos, seminarios y conferencias</li>
+                                            <li>Programas de formación estructurados</li>
+                                            <li>Enseñanza y preparación de materiales</li>
+                                            <li>Investigación y publicaciones</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tax Standards Tab -->
+                    <div class="tab-content" id="tributaria-tab">
+                        <div class="normativa-section">
+                            <h3>Normativa Tributaria</h3>
+                            <div class="normativa-grid">
+                                <div class="normativa-card">
+                                    <h4>Código Tributario Boliviano (Ley 2492)</h4>
+                                    <p>Normas generales que rigen las relaciones tributarias en Bolivia.</p>
+                                    <div class="normativa-content">
+                                        <h5>Obligaciones del Contribuyente:</h5>
+                                        <ul>
+                                            <li>Inscribirse en los registros pertinentes</li>
+                                            <li>Presentar declaraciones juradas</li>
+                                            <li>Llevar libros y registros contables</li>
+                                            <li>Conservar documentación por 5 años</li>
+                                        </ul>
+                                        <h5>Facultades de la Administración:</h5>
+                                        <ul>
+                                            <li>Verificación</li>
+                                            <li>Fiscalización</li>
+                                            <li>Determinación</li>
+                                            <li>Recaudación</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="normativa-card">
+                                    <h4>Impuesto sobre las Utilidades de las Empresas (IUE)</h4>
+                                    <p>Gravamen directo que se aplica sobre las utilidades de las empresas.</p>
+                                    <div class="normativa-content">
+                                        <h5>Características:</h5>
+                                        <ul>
+                                            <li>Alícuota: 25% sobre la utilidad neta</li>
+                                            <li>Período fiscal: año calendario</li>
+                                            <li>Declaración anual hasta el 31 de marzo</li>
+                                        </ul>
+                                        <h5>Base Imponible:</h5>
+                                        <ul>
+                                            <li>Utilidad neta según balance</li>
+                                            <li>Ajustes según normativa tributaria</li>
+                                            <li>Pérdidas fiscales compensables</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="normativa-card">
+                                    <h4>Impuesto a las Transacciones (IT)</h4>
+                                    <p>Gravamen que recae sobre el ejercicio de cualquier actividad comercial, industrial o de servicios.</p>
+                                    <div class="normativa-content">
+                                        <h5>Características:</h5>
+                                        <ul>
+                                            <li>Alícuota: 3% sobre ingresos brutos mensuales</li>
+                                            <li>Declaración mensual hasta el día 20</li>
+                                            <li>Credit fiscal por pago a cuenta del IUE</li>
+                                        </ul>
+                                        <h5>Exenciones:</h5>
+                                        <ul>
+                                            <li>Exportaciones de bienes y servicios</li>
+                                            <li>Transporte internacional</li>
+                                            <li>Intereses de depósitos en UFV</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="normativa-card">
+                                    <h4>Régimen Complementario al IVA (RC-IVA)</h4>
+                                    <p>Régimen que complementa el Impuesto al Valor Agregado aplicable a ciertas operaciones.</p>
+                                    <div class="normativa-content">
+                                        <h5>Características:</h5>
+                                        <ul>
+                                            <li>Alícuota: 13% sobre ventas sin derecho a crédito fiscal</li>
+                                            <li>Aplicable a ventas a consumidores finales</li>
+                                            <li>Base: precio de venta sin IVA</li>
+                                        </ul>
+                                        <h5>Operaciones Gravadas:</h5>
+                                        <ul>
+                                            <li>Ventas de bienes muebles a consumidores finales</li>
+                                            <li>Prestaciones de servicios a consumidores finales</li>
+                                            <li>Importaciones para uso o consumo propio</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Labor Standards Tab -->
+                    <div class="tab-content" id="laboral-tab">
+                        <div class="normativa-section">
+                            <h3>Normativa Laboral</h3>
+                            <div class="normativa-grid">
+                                <div class="normativa-card">
+                                    <h4>Ley General del Trabajo</h4>
+                                    <p>Normas fundamentales que regulan las relaciones laborales en Bolivia.</p>
+                                    <div class="normativa-content">
+                                        <h5>Jornada de Trabajo:</h5>
+                                        <ul>
+                                            <li>Jornada diurna: 8 horas diarias, 48 horas semanales</li>
+                                            <li>Jornada nocturna: 7 horas diarias</li>
+                                            <li>Jornada mixta: 7.5 horas diarias</li>
+                                        </ul>
+                                        <h5>Beneficios Sociales:</h5>
+                                        <ul>
+                                            <li>Aguinaldo: un mes de salario</li>
+                                            <li>Prima: un mes de salario</li>
+                                            <li>Indemnización por antigüedad</li>
+                                            <li>Vacaciones anuales remuneradas</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="normativa-card">
+                                    <h4>Ley de Pensiones (Ley 065)</h4>
+                                    <p>Sistema Integral de Pensiones que regula la seguridad social de largo plazo.</p>
+                                    <div class="normativa-content">
+                                        <h5>Aportes (sobre total ganado):</h5>
+                                        <ul>
+                                            <li>Aporte laboral: 10% (pensión vejez)</li>
+                                            <li>Aporte patronal: 3% (riesgo común)</li>
+                                            <li>Aporte solidario del trabajador: 0.5%</li>
+                                            <li>Aporte solidario del empleador: 3%</li>
+                                            <li>Comisión AFP: 0.5%</li>
+                                        </ul>
+                                        <h5>Prestaciones:</h5>
+                                        <ul>
+                                            <li>Pensión por vejez</li>
+                                            <li>Pensión por invalidez</li>
+                                            <li>Pensión por muerte</li>
+                                            <li>Compensación de cotizaciones</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="normativa-card">
+                                    <h4>Ley de la Caja Nacional de Salud</h4>
+                                    <p>Seguro social obligatorio que cubre riesgos de enfermedad, maternidad y riesgos profesionales.</p>
+                                    <div class="normativa-content">
+                                        <h5>Aportes (sobre total ganado):</h5>
+                                        <ul>
+                                            <li>Aporte patronal: 10%</li>
+                                            <li>Aporte laboral: 0%</li>
+                                            <li>Pro-vivienda: 2% (aporte patronal)</li>
+                                        </ul>
+                                        <h5>Prestaciones:</h5>
+                                        <ul>
+                                            <li>Atención médica ambulatoria e internación</li>
+                                            <li>Medicamentos e insumos</li>
+                                            <li>Subsidios por enfermedad y maternidad</li>
+                                            <li>Prestaciones por riesgos profesionales</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="normativa-card">
+                                    <h4>Doble Aguinaldo (Decreto 1802)</h4>
+                                    <p>Beneficio social adicional cuando el PIB crece 4.5% o más.</p>
+                                    <div class="normativa-content">
+                                        <h5>Condiciones:</h5>
+                                        <ul>
+                                            <li>Crecimiento del PIB mayor o igual a 4.5%</li>
+                                            <li>Haber trabajado todo el año calendario</li>
+                                            <li>No haber cometido faltas graves</li>
+                                        </ul>
+                                        <h5>Cálculo:</h5>
+                                        <ul>
+                                            <li>Un mes adicional de salario</li>
+                                            <li>Base de cálculo: mejor salario del año</li>
+                                            <li>Pago: hasta el 31 de diciembre</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Module -->
+            <div class="module" id="settings-module">
+                <div class="module-header">
+                    <h2>Configuración del Sistema</h2>
+                </div>
+
+                <div class="settings-sections">
+                    <div class="setting-section">
+                        <h3>Información de la Empresa</h3>
+                        <div class="form-group">
+                            <label>Razón Social:</label>
+                            <input type="text" id="company-name" value="">
+                        </div>
+                        <div class="form-group">
+                            <label>NIT:</label>
+                            <input type="text" id="company-nit" value="">
+                        </div>
+                        <div class="form-group">
+                            <label>Dirección:</label>
+                            <input type="text" id="company-address" value="">
+                        </div>
+                    </div>
+
+                    <div class="setting-section">
+                        <h3>Información del Auditor</h3>
+                        <div class="form-group">
+                            <label>Nombre del Auditor:</label>
+                            <input type="text" id="auditor-name" value="">
+                        </div>
+                        <div class="form-group">
+                            <label>Registro Profesional:</label>
+                            <input type="text" id="auditor-registration" value="">
+                        </div>
+                        <div class="form-group">
+                            <label>Firma de Auditoría:</label>
+                            <input type="text" id="audit-firm" value="">
+                        </div>
+                    </div>
+
+                    <div class="setting-section">
+                        <h3>Configuración de Reportes</h3>
+                        <div class="form-group">
+                            <label>Logo de la Empresa:</label>
+                            <input type="file" id="company-logo" accept="image/*">
+                        </div>
+                        <div class="form-group">
+                            <label>Formato de Fecha:</label>
+                            <select id="date-format">
+                                <option value="dd/mm/yyyy">DD/MM/YYYY</option>
+                                <option value="mm/dd/yyyy">MM/DD/YYYY</option>
+                                <option value="yyyy-mm-dd">YYYY-MM-DD</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" id="save-settings-btn">
+                        <i class="fas fa-save"></i> Guardar Configuración
+                    </button>
+                </div>
+            </div>
+
+            <!-- Companies Management Modal -->
+            <div class="modal" id="companies-modal">
+                <div class="modal-content large">
+                    <div class="modal-header">
+                        <h3>Gestión de Empresas</h3>
+                        <button class="modal-close">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="companies-header">
+                            <p>Administre las empresas que puede auditar con este sistema.</p>
+                            <button class="btn btn-primary" onclick="createNewCompany()">
+                                <i class="fas fa-plus"></i> Nueva Empresa
+                            </button>
+                        </div>
+                        <div class="companies-list" id="companies-list">
+                            <!-- Companies will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Company Form Modal -->
+            <div class="modal" id="company-modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Nueva Empresa</h3>
+                        <button class="modal-close">&times;</button>
+                    </div>
+                    <form id="company-form">
+                        <div class="form-group">
+                            <label for="company-name-input">Razón Social:</label>
+                            <input type="text" id="company-name-input" required placeholder="Ingrese la razón social">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="company-nit-input">NIT:</label>
+                            <input type="text" id="company-nit-input" required placeholder="Ingrese el NIT">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="company-address-input">Dirección:</label>
+                            <input type="text" id="company-address-input" placeholder="Ingrese la dirección">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary modal-close">Cancelar</button>
+                            <button type="submit" class="btn btn-primary">Guardar Empresa</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    <script type="module" src="audit-module.js"></script>
+    <script type="module" src="assets-module.js"></script>
+    <script type="module" src="depreciation-module.js"></script>
+    <script type="module" src="reports.js"></script>
+</body>
+</html>
